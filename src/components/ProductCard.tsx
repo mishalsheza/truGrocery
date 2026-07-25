@@ -1,12 +1,6 @@
 import React from "react";
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-} from "react-native";
-import { Product } from "../types/product";
+import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { Product } from "../types/Product";
 import { formatCurrency } from "../utils/formatCurrency";
 
 interface ProductCardProps {
@@ -31,42 +25,26 @@ export default function ProductCard({
       <View style={styles.info}>
         <Text style={styles.title}>{product.title}</Text>
 
-        <Text
-          style={styles.description}
-          numberOfLines={2}
-        >
+        <Text style={styles.description} numberOfLines={2}>
           {product.description}
         </Text>
 
         <View style={styles.bottomRow}>
-          <Text style={styles.price}>
-  {formatCurrency(product.price)}
-</Text>
+          <Text style={styles.price}>{formatCurrency(product.price)}</Text>
 
           {quantity === 0 ? (
-            <TouchableOpacity
-              style={styles.button}
-              onPress={onAdd}
-            >
+            <TouchableOpacity style={styles.button} onPress={onAdd}>
               <Text style={styles.buttonText}>Add</Text>
             </TouchableOpacity>
           ) : (
             <View style={styles.stepper}>
-              <TouchableOpacity
-                style={styles.stepButton}
-                onPress={onDecrease}
-              >
+              <TouchableOpacity style={styles.stepButton} onPress={onDecrease}>
                 <Text style={styles.stepText}>−</Text>
               </TouchableOpacity>
 
-              <Text style={styles.quantity}>
-                {quantity}
-              </Text>
+              <Text style={styles.quantity}>{quantity}</Text>
 
-              <TouchableOpacity
-                style={styles.stepButton}
-                onPress={onIncrease}
-              >
+              <TouchableOpacity style={styles.stepButton} onPress={onIncrease}>
                 <Text style={styles.stepText}>+</Text>
               </TouchableOpacity>
             </View>

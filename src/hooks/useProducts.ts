@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchGroceries } from "../services/api";
-import type { Product } from "../types/product";
+import type { Product } from "../types/Product";
 
 export function useProducts() {
   const [products, setProducts] = useState<Product[]>([]);

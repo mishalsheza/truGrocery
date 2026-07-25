@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from "react";
-import { CartItem, Product } from "../types/product";
+import { CartItem, Product } from "../types/Product";
 
 interface CartContextType {
   cart: CartItem[];
@@ -12,11 +12,7 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export function CartProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
 
   const addToCart = (product: Product) => {
@@ -27,7 +23,7 @@ export function CartProvider({
         return prev.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
-            : item
+            : item,
         );
       }
 
@@ -38,10 +34,8 @@ export function CartProvider({
   const increaseQuantity = (id: number) => {
     setCart((prev) =>
       prev.map((item) =>
-        item.id === id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      )
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
+      ),
     );
   };
 
@@ -49,22 +43,17 @@ export function CartProvider({
     setCart((prev) =>
       prev
         .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity - 1 }
-            : item
+          item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   };
-const totalItems = cart.reduce(
-  (sum, item) => sum + item.quantity,
-  0
-);
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-const totalPrice = cart.reduce(
-  (sum, item) => sum + item.price * item.quantity,
-  0
-);
+  const totalPrice = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
   return (
     <CartContext.Provider
       value={{

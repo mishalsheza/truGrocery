@@ -8,12 +8,23 @@ import {
   StyleSheet,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import ProductCard from "../components/ProductCard";
 import CartBar from "../components/CartBar";
 import { useProducts } from "../hooks/useProducts";
 import { useCart } from "../context/CartContext";
-import type { Product } from "../types/product";
+import type { Product } from "../types/Product";
+
+type RootStackParamList = {
+  Products: undefined;
+  Cart: undefined;
+};
+
+type ProductsScreenNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  "Products"
+>;
 
 export default function ProductListScreen() {
   const { products, loading, error, retry } = useProducts();
@@ -26,7 +37,7 @@ export default function ProductListScreen() {
     totalItems,
     totalPrice,
   } = useCart();
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<ProductsScreenNavigationProp>();
 
   if (loading) {
     return (
@@ -62,10 +73,7 @@ export default function ProductListScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-        <Button
-  title="Go to Cart"
-  onPress={() => navigation.navigate("Cart")}
-/>
+      <Button title="Go to Cart" onPress={() => navigation.navigate("Cart")} />
       <FlatList
         data={products}
         keyExtractor={(item) => item.id.toString()}
@@ -78,10 +86,10 @@ export default function ProductListScreen() {
 
       {totalItems > 0 && (
         <CartBar
-  totalItems={totalItems}
-  totalPrice={totalPrice}
-  onPress={() => navigation.navigate("Cart")}
-/>
+          totalItems={totalItems}
+          totalPrice={totalPrice}
+          onPress={() => navigation.navigate("Cart")}
+        />
       )}
     </View>
   );

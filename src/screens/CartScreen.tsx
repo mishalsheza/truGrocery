@@ -6,15 +6,11 @@ import ProductCard from "../components/ProductCard";
 import BillSummary from "../components/BillSummary";
 
 export default function CartScreen() {
-  const {
-    cart,
-    increaseQuantity,
-    decreaseQuantity,
-    totalPrice,
-  } = useCart();
+  const { cart, increaseQuantity, decreaseQuantity, totalPrice } = useCart();
 
-  const deliveryFee = totalPrice >= 500 ? 0 : 30;
-  const grandTotal = totalPrice + deliveryFee;
+  const subtotalInRupees = totalPrice * 83;
+  const deliveryFee = subtotalInRupees >= 500 ? 0 : 30;
+  const grandTotal = subtotalInRupees + deliveryFee;
 
   if (cart.length === 0) {
     return (
@@ -43,7 +39,7 @@ export default function CartScreen() {
         }}
         ListFooterComponent={
           <BillSummary
-            subtotal={totalPrice}
+            subtotal={subtotalInRupees}
             deliveryFee={deliveryFee}
             total={grandTotal}
           />

@@ -12,31 +12,38 @@ export default function BillSummary({
   deliveryFee,
   total,
 }: BillSummaryProps) {
+  const isFreeDelivery = deliveryFee === 0;
+
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>Bill Details</Text>
 
       <View style={styles.row}>
         <Text>Subtotal</Text>
-        <Text>{formatCurrency(subtotal)}</Text>
+        <Text>{formatCurrency(subtotal, 1)}</Text>
       </View>
 
       <View style={styles.row}>
         <Text>Delivery Fee</Text>
-        <Text>
- {deliveryFee === 0
-    ? "FREE"
-    : formatCurrency(deliveryFee)}          
-        </Text>
+        <View style={styles.deliveryValueContainer}>
+          {isFreeDelivery ? (
+            <>
+              <Text style={[styles.deliveryText, styles.strikethrough]}>
+                ₹30
+              </Text>
+              <Text style={styles.freeText}>Free</Text>
+            </>
+          ) : (
+            <Text style={styles.deliveryText}>₹30</Text>
+          )}
+        </View>
       </View>
 
       <View style={styles.divider} />
 
       <View style={styles.row}>
         <Text style={styles.totalText}>Grand Total</Text>
-       <Text style={styles.totalText}>
-  {formatCurrency(total)}
-</Text>
+        <Text style={styles.totalText}>{formatCurrency(total, 1)}</Text>
       </View>
     </View>
   );
@@ -64,6 +71,29 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     marginVertical: 8,
+    alignItems: "center",
+  },
+
+  deliveryValueContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+
+  deliveryText: {
+    fontSize: 14,
+    color: "#333",
+  },
+
+  strikethrough: {
+    textDecorationLine: "line-through",
+    color: "#888",
+  },
+
+  freeText: {
+    fontSize: 14,
+    color: "#2e7d32",
+    fontWeight: "600",
   },
 
   divider: {
